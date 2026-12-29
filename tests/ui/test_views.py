@@ -156,12 +156,13 @@ def test_collapsing_one_column_rebuilds_only_that_column(root):
     assert len(board.col_frames) == 6
 
 
-def test_board_renders_in_batches_and_scrolling_reaches_every_case(root):
+def test_board_renders_in_batches_and_scrolling_reaches_every_case(mapped_root):
     """Only a screenful of cards is built up front (was ~15 ms per card, linear).
 
     Scrolling the canvas itself must pull in batches: a test that called
     _on_scrolled() directly once stayed green while nothing reloaded in the app.
     """
+    root = mapped_root
     root.geometry("1200x700")
     board = _make_board(root, case_count=80)
     root.update()
@@ -200,9 +201,10 @@ def test_board_renders_in_batches_and_scrolling_reaches_every_case(root):
     assert [str(w) for w in board.col_scrolls["hotline"].winfo_children()] == before
 
 
-def test_scroll_watch_leaves_the_scrollbar_working(root):
+def test_scroll_watch_leaves_the_scrollbar_working(mapped_root):
     from utils.ui_utils import watch_scroll_position
 
+    root = mapped_root
     root.geometry("300x200")
     frame = ctk.CTkScrollableFrame(root, height=120)
     frame.pack(fill="both", expand=True)

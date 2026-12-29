@@ -220,7 +220,6 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
         super().__init__()
         # Immediately withdraw to prevent any brief flash of unrendered/half-configured layout
         self.withdraw()
-        apply_app_icon(self, set_default=True)
 
         # Set Theme
         theme_mode = self.profile.ui_settings.theme
@@ -232,6 +231,10 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
         self.geometry(APP_DEFAULT_GEOMETRY)
         self.minsize(APP_MIN_WIDTH, APP_MIN_HEIGHT)
         self._set_scaled_min_max()
+        # Only after geometry(): on Windows iconbitmap() creates the native window right
+        # away, at the size known so far. A hidden window ignores later size changes, so
+        # an earlier call would leave it at the 200x200 default until it is shown.
+        apply_app_icon(self, set_default=True)
         # No wm state here: "zoomed" maps the window on Windows just like
         # deiconify does. The window stays hidden for the whole of the build
         # below and is shown by _reveal_window() at the very end.

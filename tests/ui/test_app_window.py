@@ -118,6 +118,32 @@ def test_a_splash_window_that_cannot_open_does_not_stop_the_app(app_config, monk
         app.destroy()
 
 
+def test_splash_window_and_menu_show_hisstory_branding_and_icon(app_config):
+    app = SupportCockpitApp(app_config)
+    try:
+        assert "HissTory" in app.title()
+        assert getattr(app, "_iconbitmap_method_called", False) is True
+
+        # Menu bar carries the HissTory brand label with its icon image
+        assert app.menu_frame is not None
+        brand_labels = [
+            w for w in app.menu_frame.winfo_children()
+            if isinstance(w, ctk.CTkLabel) and "HissTory" in str(w.cget("text"))
+        ]
+        assert len(brand_labels) == 1
+        assert brand_labels[0].cget("image") is not None
+
+        # Re-open splash screen directly to inspect its icon and title
+        app._show_splash_window()
+        assert app.splash_window is not None
+        assert app.splash_icon_lbl is not None
+        assert app.splash_icon_lbl.cget("image") is not None
+        assert "HissTory" in str(app.splash_title_lbl.cget("text"))
+        app._close_splash_window()
+    finally:
+        app.destroy()
+
+
 # --- Maximized start (native Windows state) ---
 
 @windows_only

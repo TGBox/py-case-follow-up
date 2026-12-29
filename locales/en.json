@@ -59,7 +59,7 @@
     "department_title": "👥 Open Cases by Department / Responsibility",
     "dept_cases_item": "• {dept}: {count} cases",
     "done_suffix": "completed",
-    "header": "Analytics & Support Cockpit KPIs",
+    "header": "Analytics & HissTory KPIs",
     "hours_format": "{hours} hrs",
     "hours_unit": "hrs",
     "medium_yellow": "🟡 Yellow (Medium)",
@@ -75,10 +75,10 @@
     "report_dept_item": "- {actor}: {count} cases",
     "report_dept_title": "### Open Cases by Department:",
     "report_generated_at": "Generated at: {timestamp}",
-    "report_header": "# Support Cockpit — Statistics & KPIs Report",
+    "report_header": "# HissTory — Statistics & KPIs Report",
     "report_open_cases": "**Open Cases:** {count}",
     "report_overdue_cases": "**Overdue Follow-ups:** {count}",
-    "report_title": "📊 Support-Cockpit KPI & Statistics Report",
+    "report_title": "📊 HissTory KPI & Statistics Report",
     "report_total_cases": "**Total Cases:** {count}",
     "report_urgency_green": "- Green (Normal): {count}",
     "report_urgency_red": "- Red (Critical): {count}",
@@ -107,7 +107,7 @@
     "timeline_handover_status": "RESPONSIBILITY: {prev} -> {curr}",
     "timeline_status_completed": "STATUS: Completed",
     "timeline_status_open": "STATUS: Open",
-    "window_title": "Support Cockpit & Ticket Management",
+    "window_title": "HissTory & Ticket Management",
     "zip_backup_title": "Save complete data backup as ZIP",
     "zip_filetypes": "ZIP Archive"
   },
@@ -1058,12 +1058,12 @@
     "attachments_and_screenshots": {
       "title": "📂 File Attachments & Screenshots (Ctrl+V)",
       "category": "Documents",
-      "content": "### 📂 File Attachments & Screenshots (`Ctrl + V`)\n\nDocument error messages and screenshots directly inside cases.\n\n#### 1. Paste Screenshots via `Ctrl + V`\n1. Take a screenshot (e.g. using `Win + Shift + S` or `Print Screen`).\n2. Click inside Support Cockpit and press **`Ctrl + V`**.\n3. The image is saved automatically as PNG in the case folder and logged in the timeline.\n\n#### 2. Manage Attachments & Live Preview\n- The **Attachments** tab in the right Cockpit pane lists all case files.\n- **Preview**: Image files (`.png`, `.jpg`, `.webp`) and log/text files (`.log`, `.txt`, `.json`) render directly in the preview pane.\n- **Open**: Clicking a file name opens it in your default OS application."
+      "content": "### 📂 File Attachments & Screenshots (`Ctrl + V`)\n\nDocument error messages and screenshots directly inside cases.\n\n#### 1. Paste Screenshots via `Ctrl + V`\n1. Take a screenshot (e.g. using `Win + Shift + S` or `Print Screen`).\n2. Click inside HissTory and press **`Ctrl + V`**.\n3. The image is saved automatically as PNG in the case folder and logged in the timeline.\n\n#### 2. Manage Attachments & Live Preview\n- The **Attachments** tab in the right Cockpit pane lists all case files.\n- **Preview**: Image files (`.png`, `.jpg`, `.webp`) and log/text files (`.log`, `.txt`, `.json`) render directly in the preview pane.\n- **Open**: Clicking a file name opens it in your default OS application."
     },
     "basics": {
       "title": "🚀 Basics & 4 Layout Views",
       "category": "Basics",
-      "content": "### 🚀 User Interface Basics & Layouts\n\nSupport Cockpit offers 4 specialized workspace layouts that you can switch between anytime via the **Layout** menu or shortcuts:\n\n#### 1. 🎛 Cockpit View (Default, `Ctrl + 1`)\n- **Tri-pane Main Layout**:\n  - **Left**: Case list with search bar, quick filters (`[🔥 Urgent]`, `[🔔 Follow-ups]`, `[🏢 Internal]`), urgency score badges, and personal color markers.\n  - **Middle**: Case details, dynamic form fields, and integrated action toolbar (Follow-up, Note, Handover dropdown, Done, Save, More Actions).\n  - **Right**: Tab container with *Timeline* (compact cards with note type and content on the left, date, time and author without person icon on the right), *Attachments & Screenshots*, and *BookStack Offline Wiki*.\n\n#### 2. 📋 Kanban Board (`Ctrl + 2`)\n- Complete overview across all 4 department columns and 2 process columns (**6 columns**):\n  - 📞 **Hotline** (`hotline`)\n  - 🔧 **Tech** (`tech`)\n  - 💻 **Development** (`dev`)\n  - 👤 **Customer** (`customer`)\n  - 🔔 **Follow-up** (`followup`)\n  - ✓ **Completed** (`completed`)\n- Each column can be collapsed individually and displays a case counter in its header.\n\n#### 3. 📊 Tabular Matrix (`Ctrl + 3`)\n- Compact tabular view of all cases for fast searching, sorting, and bulk management.\n\n#### 4. 📈 Analytics & Metrics (`Ctrl + 4`)\n- Statistical dashboard showing open cases, overdue deadlines, resolution times, VIP ratios, and workload."
+      "content": "### 🚀 User Interface Basics & Layouts\n\nHissTory offers 4 specialized workspace layouts that you can switch between anytime via the **Layout** menu or shortcuts:\n\n#### 1. 🎛 Cockpit View (Default, `Ctrl + 1`)\n- **Tri-pane Main Layout**:\n  - **Left**: Case list with search bar, quick filters (`[🔥 Urgent]`, `[🔔 Follow-ups]`, `[🏢 Internal]`), urgency score badges, and personal color markers.\n  - **Middle**: Case details, dynamic form fields, and integrated action toolbar (Follow-up, Note, Handover dropdown, Done, Save, More Actions).\n  - **Right**: Tab container with *Timeline* (compact cards with note type and content on the left, date, time and author without person icon on the right), *Attachments & Screenshots*, and *BookStack Offline Wiki*.\n\n#### 2. 📋 Kanban Board (`Ctrl + 2`)\n- Complete overview across all 4 department columns and 2 process columns (**6 columns**):\n  - 📞 **Hotline** (`hotline`)\n  - 🔧 **Tech** (`tech`)\n  - 💻 **Development** (`dev`)\n  - 👤 **Customer** (`customer`)\n  - 🔔 **Follow-up** (`followup`)\n  - ✓ **Completed** (`completed`)\n- Each column can be collapsed individually and displays a case counter in its header.\n\n#### 3. 📊 Tabular Matrix (`Ctrl + 3`)\n- Compact tabular view of all cases for fast searching, sorting, and bulk management.\n\n#### 4. 📈 Analytics & Metrics (`Ctrl + 4`)\n- Statistical dashboard showing open cases, overdue deadlines, resolution times, VIP ratios, and workload."
     },
     "case_print_reporting": {
       "title": "🖨 Case Print View & Compact A4 PDF Export",
@@ -1083,7 +1083,7 @@
     "email_webhook_integration": {
       "title": "🔌 Email Import (IMAP) & REST Webhooks",
       "category": "Integrations",
-      "content": "### 🔌 Email Import (IMAP) & REST Webhooks (Jira/GitLab)\n\nConnect Support Cockpit to your mailboxes and ticketing systems.\n\n#### 1. 📬 Automatic Email Import (IMAP)\n- **Functionality**: Queries your support mailbox via IMAP at configurable intervals.\n- **Automated Case Drafts**: Incoming emails are listed as unconfirmed drafts in Cockpit. Review and assign them with one click.\n\n#### 2. 🔗 REST Webhooks (GitLab, Jira, Custom APIs)\n- **Outbound Webhooks**: Configure target URLs under `⚙ Profile & Settings` -> `🔌 Webhooks`.\n- **Payloads**: Sends structured JSON payloads upon case creation, update, or completion."
+      "content": "### 🔌 Email Import (IMAP) & REST Webhooks (Jira/GitLab)\n\nConnect HissTory to your mailboxes and ticketing systems.\n\n#### 1. 📬 Automatic Email Import (IMAP)\n- **Functionality**: Queries your support mailbox via IMAP at configurable intervals.\n- **Automated Case Drafts**: Incoming emails are listed as unconfirmed drafts in Cockpit. Review and assign them with one click.\n\n#### 2. 🔗 REST Webhooks (GitLab, Jira, Custom APIs)\n- **Outbound Webhooks**: Configure target URLs under `⚙ Profile & Settings` -> `🔌 Webhooks`.\n- **Payloads**: Sends structured JSON payloads upon case creation, update, or completion."
     },
     "export": {
       "title": "📤 Export & Handover (Templates & Print)",
@@ -1123,7 +1123,7 @@
     "scoring": {
       "title": "📊 Automatic Urgency Scoring",
       "category": "Workflow",
-      "content": "### 📊 Automatic Urgency Scoring\n\nSupport Cockpit automatically calculates an **Urgency Score** (points) for open cases so critical cases stay at the top.\n\n#### Score Calculation Factors:\n- **Priority**: Critical (60 pts), High (40 pts), Medium (20 pts), Low (10 pts).\n- **★ VIP Practice**: VIP practices receive a flat **+30 points bonus**.\n- **Waiting Time**: The longer a case remains unsolved, the higher the score rises (**+2 points per day**).\n- **Inactivity**: Cases without notes in the last 48 hours receive extra points.\n- **Workflow Status**: In Progress (+10 pts), Waiting for Customer (+0 pts), On-site Appointment Needed (+20 pts).\n\n#### Background Recalculation:\nA background timer updates scores hourly. Customize VIP bonus points in `⚙ Profile & Settings` -> `🧩 Miscellaneous` tab (**Priority Scoring** section)."
+      "content": "### 📊 Automatic Urgency Scoring\n\nHissTory automatically calculates an **Urgency Score** (points) for open cases so critical cases stay at the top.\n\n#### Score Calculation Factors:\n- **Priority**: Critical (60 pts), High (40 pts), Medium (20 pts), Low (10 pts).\n- **★ VIP Practice**: VIP practices receive a flat **+30 points bonus**.\n- **Waiting Time**: The longer a case remains unsolved, the higher the score rises (**+2 points per day**).\n- **Inactivity**: Cases without notes in the last 48 hours receive extra points.\n- **Workflow Status**: In Progress (+10 pts), Waiting for Customer (+0 pts), On-site Appointment Needed (+20 pts).\n\n#### Background Recalculation:\nA background timer updates scores hourly. Customize VIP bonus points in `⚙ Profile & Settings` -> `🧩 Miscellaneous` tab (**Priority Scoring** section)."
     },
     "shortcuts": {
       "title": "⌨ Keyboard Shortcuts Overview",
@@ -1143,7 +1143,7 @@
     "storage_paths": {
       "title": "📁 Storage Locations, Data Structure & Portable Exe Operation",
       "category": "Configuration",
-      "content": "### 📁 Storage Locations, Data Structure & Portable Exe Operation\n\nSupport Cockpit is fully portable and separates working data from binary files.\n\n#### 1. Custom Data Directory & Overrides\n- Open **⚙ Profile & Settings** (`👤`) -> **📁 Storage & Data Export** tab.\n- In the **left column**, select your workspace folder or configure custom file overrides for cases, customers, and wiki databases.\n- The left column also provides **automatic backup retention** (Grandfather-Father-Son cycle for daily, weekly, and monthly backups).\n\n#### 2. Full ZIP Backup & Restore\n- In the **right column**, create or restore complete timestamped ZIP backups with one click.\n\n#### 3. Portable `.exe` Mode\n- Running as a portable `.exe` writes no files into system directories (e.g. `Program Files`).\n- User configuration is stored in user profile: `%APPDATA%\\SupportCockpit\\user_config.json`."
+      "content": "### 📁 Storage Locations, Data Structure & Portable Exe Operation\n\nHissTory is fully portable and separates working data from binary files.\n\n#### 1. Custom Data Directory & Overrides\n- Open **⚙ Profile & Settings** (`👤`) -> **📁 Storage & Data Export** tab.\n- In the **left column**, select your workspace folder or configure custom file overrides for cases, customers, and wiki databases.\n- The left column also provides **automatic backup retention** (Grandfather-Father-Son cycle for daily, weekly, and monthly backups).\n\n#### 2. Full ZIP Backup & Restore\n- In the **right column**, create or restore complete timestamped ZIP backups with one click.\n\n#### 3. Portable `.exe` Mode\n- Running as a portable `.exe` writes no files into system directories (e.g. `Program Files`).\n- User configuration is stored in user profile: `%APPDATA%\\SupportCockpit\\user_config.json`."
     },
     "template_editor": {
       "title": "📄 Export Template Editor (Jinja2)",
@@ -1152,7 +1152,7 @@
     },
     "ui_customization": {
       "category": "User Interface",
-      "content": "### 📅 Date Formatting, Column Widths & Personal Color Marker\n\n#### 1. 📅 Date Formatting & Calendar Picker\n- All dates in the Support Cockpit (deadlines, callbacks, follow-ups, timeline) are displayed consistently in standard date format (`DD.MM.YYYY` or `DD.MM.YYYY HH:MM`).\n- An interactive calendar dialog is available for all date entries.\n\n#### 2. 🎨 Personal Employee Color Marker\n- Under **⚙ Profile & Settings** (`👤`) -> **👤 User Profile** tab, each employee can select a custom personal color.\n- **Discreet Color Tiles**: When enabled, own cases and timeline notes display a sleek, black-bordered color tile (`10x10 pixels`):\n  - In the Cockpit case list next to the Case ID.\n  - In Kanban card headers.\n  - In timeline cards bottom-right next to the author's name.\n- Instantly identify your own items without visual clutter.\n\n#### 3. 📐 Individual & Persistent Column Widths\n- Use the **📐 Columns** button in the top menu bar to freely adjust the widths of individual columns in the cockpit as well as the Kanban board.\n- Under **⚙ Profile & Settings** -> **👤 User Profile** tab (right column under *Appearance & Layout*), click **↻ Reset All Column Widths to Defaults** to restore factory defaults anytime.\n- Your chosen widths are automatically saved in the user configuration (`user_config.json`) and persist across application restarts.",
+      "content": "### 📅 Date Formatting, Column Widths & Personal Color Marker\n\n#### 1. 📅 Date Formatting & Calendar Picker\n- All dates in HissTory (deadlines, callbacks, follow-ups, timeline) are displayed consistently in standard date format (`DD.MM.YYYY` or `DD.MM.YYYY HH:MM`).\n- An interactive calendar dialog is available for all date entries.\n\n#### 2. 🎨 Personal Employee Color Marker\n- Under **⚙ Profile & Settings** (`👤`) -> **👤 User Profile** tab, each employee can select a custom personal color.\n- **Discreet Color Tiles**: When enabled, own cases and timeline notes display a sleek, black-bordered color tile (`10x10 pixels`):\n  - In the Cockpit case list next to the Case ID.\n  - In Kanban card headers.\n  - In timeline cards bottom-right next to the author's name.\n- Instantly identify your own items without visual clutter.\n\n#### 3. 📐 Individual & Persistent Column Widths\n- Use the **📐 Columns** button in the top menu bar to freely adjust the widths of individual columns in the cockpit as well as the Kanban board.\n- Under **⚙ Profile & Settings** -> **👤 User Profile** tab (right column under *Appearance & Layout*), click **↻ Reset All Column Widths to Defaults** to restore factory defaults anytime.\n- Your chosen widths are automatically saved in the user configuration (`user_config.json`) and persist across application restarts.",
       "title": "📅 Date Formats, Column Widths & Color Marker"
     },
     "wiki": {
@@ -1163,17 +1163,17 @@
     "zip_backup_restore": {
       "title": "📦 Full ZIP Backup & Restore",
       "category": "Configuration",
-      "content": "### 📦 Full ZIP Backup & Restore\n\nBackup your entire dataset including cases, practice data, forms, and file attachments in a single ZIP archive.\n\n#### 1. Create Backup\n1. Open **⚙ Profile & Settings** (`👤`) -> **📁 Storage & Data Export** tab (right column: *Full Backup & ZIP Archive*).\n2. Click **💾 Export Backup...**.\n3. Select target folder – creates timestamped archive (e.g. `SupportCockpit_Backup_2026-09-03.zip`).\n\n#### 2. Restore Backup\n1. Click **📥 Import Backup...**.\n2. Select desired ZIP archive.\n3. **Safety Backup**: System automatically creates a rollback backup before overwriting data."
+      "content": "### 📦 Full ZIP Backup & Restore\n\nBackup your entire dataset including cases, practice data, forms, and file attachments in a single ZIP archive.\n\n#### 1. Create Backup\n1. Open **⚙ Profile & Settings** (`👤`) -> **📁 Storage & Data Export** tab (right column: *Full Backup & ZIP Archive*).\n2. Click **💾 Export Backup...**.\n3. Select target folder – creates timestamped archive (e.g. `HissTory_Backup_2026-09-03.zip`).\n\n#### 2. Restore Backup\n1. Click **📥 Import Backup...**.\n2. Select desired ZIP archive.\n3. **Safety Backup**: System automatically creates a rollback backup before overwriting data."
     },
     "first_steps": {
       "title": "🐣 Getting Started & Quickstart Guide",
       "category": "Basics",
-      "content": "### 🐣 Quickstart Guide for New Users\n\nWelcome to **Support Cockpit**! This guide takes you step-by-step through your first actions in the system.\n\n#### Step 1: Select or Create a Practice / Customer\n- Open the **🏥 Practices** area in the top menu bar.\n- Check if the practice is already in the list.\n- If not, click **+ Create New Practice** and enter customer number, practice name, primary contact person, and email address.\n\n#### Step 2: Create Your First Support Case (`Ctrl + N`)\n1. Press **`Ctrl + N`** or click **+ New Case** at the top left.\n2. Select the practice in the dialog (e.g. *Dr. Smith Practice*).\n3. Select a suitable **Form Schema** (e.g. *Quick Capture*, *Hardware Replacement*, *Billing*).\n4. Enter a concise **Subject** and a description of the issue.\n5. Click **💾 Create Case**.\n\n#### Step 3: Document Case Details & Paste Screenshots\n- Open the case in the Cockpit view.\n- **Paste Screenshots**: Take a screenshot (e.g. with `Win + Shift + S`) and press **`Ctrl + V`** directly in the Cockpit. The image is saved immediately in the case folder and timeline.\n- **Use Text Snippets**: Click **🧩 Text Snippet** (or `Ctrl + M`) in the note area to insert frequently needed text blocks with one click.\n\n#### Step 4: Schedule Follow-up or Assign Staff Member\n- If the case cannot be resolved immediately:\n  - Click **🔔 Follow-up** to set a follow-up date with a reminder note.\n  - Or change the **Assignee (Actor)** field in the Cockpit (e.g. to *Development* or *Tech*) to hand over the task.\n\n#### Step 5: Resolve & Complete Case (`Ctrl + Shift + A`)\n- Once resolved, click **✓ Resolved** at the top right (or press `Ctrl + Shift + A`).\n- The case is marked as completed and archived cleanly in the timeline chronology."
+      "content": "### 🐣 Quickstart Guide for New Users\n\nWelcome to **HissTory**! This guide takes you step-by-step through your first actions in the system.\n\n#### Step 1: Select or Create a Practice / Customer\n- Open the **🏥 Practices** area in the top menu bar.\n- Check if the practice is already in the list.\n- If not, click **+ Create New Practice** and enter customer number, practice name, primary contact person, and email address.\n\n#### Step 2: Create Your First Support Case (`Ctrl + N`)\n1. Press **`Ctrl + N`** or click **+ New Case** at the top left.\n2. Select the practice in the dialog (e.g. *Dr. Smith Practice*).\n3. Select a suitable **Form Schema** (e.g. *Quick Capture*, *Hardware Replacement*, *Billing*).\n4. Enter a concise **Subject** and a description of the issue.\n5. Click **💾 Create Case**.\n\n#### Step 3: Document Case Details & Paste Screenshots\n- Open the case in the Cockpit view.\n- **Paste Screenshots**: Take a screenshot (e.g. with `Win + Shift + S`) and press **`Ctrl + V`** directly in the Cockpit. The image is saved immediately in the case folder and timeline.\n- **Use Text Snippets**: Click **🧩 Text Snippet** (or `Ctrl + M`) in the note area to insert frequently needed text blocks with one click.\n\n#### Step 4: Schedule Follow-up or Assign Staff Member\n- If the case cannot be resolved immediately:\n  - Click **🔔 Follow-up** to set a follow-up date with a reminder note.\n  - Or change the **Assignee (Actor)** field in the Cockpit (e.g. to *Development* or *Tech*) to hand over the task.\n\n#### Step 5: Resolve & Complete Case (`Ctrl + Shift + A`)\n- Once resolved, click **✓ Resolved** at the top right (or press `Ctrl + Shift + A`).\n- The case is marked as completed and archived cleanly in the timeline chronology."
     },
     "case_lifecycle": {
       "title": "🔄 Full Lifecycle of a Support Case",
       "category": "Workflow",
-      "content": "### 🔄 Full Lifecycle of a Support Case\n\nEvery case in Support Cockpit follows a clear phase progression:\n\n#### 1. Capture & Initialization\n- **Creation**: Manually via `+ New Case` (`Ctrl+N`), automated IMAP email import, or Outlook macro.\n- **Classification**: Automatic initial priority assignment and **Urgency Score** calculation.\n\n#### 2. Processing & Documentation\n- **Assignee Assignment**: Setting responsible team (*Support*, *Development*, *Tech*, *Customer/Practice*).\n- **Timeline**: Every step, note, phone call, and screenshot (`Ctrl+V`) is logged chronologically.\n- **Form Completion**: Filling specific fields in the active form schema (e.g. PVS version, module, error message).\n\n#### 3. Deadline Monitoring & Follow-ups\n- **Follow-up Scheduling**: Setting reminders when waiting for customer or third-party feedback.\n- **Visual Alerting**: Color-coded relative tags (`(due today)`, `(overdue by X days)`).\n\n#### 4. Resolution, Archiving & Reopening\n- **Resolution**: Clicking **✓ Resolved** updates status and clears active follow-ups.\n- **Reopening**: If the customer contacts you again, simply click **✓ Reopen** on the closed case."
+      "content": "### 🔄 Full Lifecycle of a Support Case\n\nEvery case in HissTory follows a clear phase progression:\n\n#### 1. Capture & Initialization\n- **Creation**: Manually via `+ New Case` (`Ctrl+N`), automated IMAP email import, or Outlook macro.\n- **Classification**: Automatic initial priority assignment and **Urgency Score** calculation.\n\n#### 2. Processing & Documentation\n- **Assignee Assignment**: Setting responsible team (*Support*, *Development*, *Tech*, *Customer/Practice*).\n- **Timeline**: Every step, note, phone call, and screenshot (`Ctrl+V`) is logged chronologically.\n- **Form Completion**: Filling specific fields in the active form schema (e.g. PVS version, module, error message).\n\n#### 3. Deadline Monitoring & Follow-ups\n- **Follow-up Scheduling**: Setting reminders when waiting for customer or third-party feedback.\n- **Visual Alerting**: Color-coded relative tags (`(due today)`, `(overdue by X days)`).\n\n#### 4. Resolution, Archiving & Reopening\n- **Resolution**: Clicking **✓ Resolved** updates status and clears active follow-ups.\n- **Reopening**: If the customer contacts you again, simply click **✓ Reopen** on the closed case."
     },
     "convert_schema": {
       "title": "🔄 Convert Form Schema",
@@ -1265,7 +1265,7 @@
     "quit": "Exit",
     "templates": "📄 Templates & Forms",
     "theme": "Theme",
-    "title": " 🩺 Support Cockpit ",
+    "title": " HissTory ",
     "windowed": "Windowed mode (F11)"
   },
   "new_case": {
@@ -1764,13 +1764,13 @@
   },
   "splash": {
     "loading": "⏳ Loading application data and layouts...",
-    "title": "🩺 Support Cockpit"
+    "title": "HissTory"
   },
   "startup": {
-    "already_running_message": "Support Cockpit is already open with this workspace:\n{workspace}\n\nPlease use the running window (it may be behind the icon in the notification area).",
-    "already_running_title": "Support Cockpit is already running",
+    "already_running_message": "HissTory is already open with this workspace:\n{workspace}\n\nPlease use the running window (it may be behind the icon in the notification area).",
+    "already_running_title": "HissTory is already running",
     "error_message": "An error occurred during startup:\n\n{error}\n\nDetails can be found in:\n{log}",
-    "error_title": "Support Cockpit could not be started",
+    "error_title": "HissTory could not be started",
     "seed_refused_message": "The workspace contains real data ({found}):\n{workspace}\n\n--seed and --demo would overwrite it. Please name another folder with --workspace, or confirm with --force (a copy is then saved under data/backups/pre_seed_... first).",
     "seed_refused_title": "Demo data not created",
     "workspace_missing_message": "The configured workspace cannot be reached:\n{missing}\n\nStart with the default workspace instead?\n{fallback}\n\nChoosing “No” closes the application and leaves the setting unchanged.",
@@ -1916,8 +1916,8 @@
     "open": "Open",
     "quick_capture": "Quick capture",
     "quit": "Exit",
-    "tooltip_default": "Support-Cockpit",
-    "tooltip_due": "Support-Cockpit — {count} due follow-up(s)"
+    "tooltip_default": "HissTory",
+    "tooltip_due": "HissTory — {count} due follow-up(s)"
   },
   "ui_buttons": {
     "apply": "Apply",
@@ -2147,7 +2147,7 @@
     "test_message": "Connection to ntfy.sh successful! Smartphone push is ready.",
     "test_sent_toast_msg": "Test notification was sent to topic '{topic}'.",
     "test_sent_toast_title": "📱 Test Notification Sent",
-    "test_title": "🔔 Test: Support Cockpit",
+    "test_title": "🔔 Test: HissTory",
     "topic_label": "ntfy Topic:",
     "topic_placeholder": "e.g. desk-alert-8f2a9c",
     "unlock_notification_default_text": "Welcome back! Please check open cases and due follow-ups.",

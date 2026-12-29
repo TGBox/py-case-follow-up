@@ -12,7 +12,7 @@ if str(src_dir) not in sys.path:
 import tkinter  # noqa: E402 - sys.path must be extended before src/ imports
 import traceback  # noqa: E402 - sys.path must be extended before src/ imports
 
-from utils.ui_utils import patch_ctk_scrollable_frame, patch_ctk_rendering  # noqa: E402 - sys.path must be extended before src/ imports
+from utils.ui_utils import patch_ctk_scrollable_frame, patch_ctk_rendering, set_windows_app_user_model_id  # noqa: E402 - sys.path must be extended before src/ imports
 
 patch_ctk_scrollable_frame()
 patch_ctk_rendering()
@@ -109,7 +109,7 @@ from services.seed_service import SeedService  # noqa: E402 - sys.path must be e
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Support Follow-Up & Ticket-Cockpit Desktop App")
+    parser = argparse.ArgumentParser(description="HissTory — Support Follow-Up & Ticket-Management Desktop App")
     parser.add_argument(
         "--workspace", "-w",
         type=str,
@@ -184,6 +184,11 @@ def _run(args: argparse.Namespace) -> None:
     from services.i18n_service import tr
     from utils import startup_dialogs
 
+    try:
+        set_windows_app_user_model_id()
+    except Exception:
+        pass
+
     config = AppConfig.load_user_config(cli_workspace=args.workspace)
 
     # The configured workspace is gone (network drive not connected, folder
@@ -222,10 +227,10 @@ def _run(args: argparse.Namespace) -> None:
     # seeded, backed up or archived.
     if instance.is_blocked_by_other_instance():
         startup_dialogs.show_error(
-            tr("startup.already_running_title", "Support Cockpit läuft bereits"),
+            tr("startup.already_running_title", "HissTory läuft bereits"),
             tr(
                 "startup.already_running_message",
-                "Support Cockpit ist mit diesem Workspace bereits geöffnet:\n{workspace}\n\n"
+                "HissTory ist mit diesem Workspace bereits geöffnet:\n{workspace}\n\n"
                 "Bitte das laufende Fenster verwenden (ggf. über das Symbol im Infobereich).",
                 workspace=config.workspace_dir,
             ),
@@ -244,7 +249,7 @@ def _run(args: argparse.Namespace) -> None:
             sys.exit(0)
 
         if args.demo:
-            print("[*] Starting Support Cockpit in DEMO mode...")
+            print("[*] Starting HissTory in DEMO mode...")
             _seed_workspace(storage, force=args.force)
 
         # Daily backup and auto-archiving are housekeeping: if one of them
@@ -291,7 +296,7 @@ def main():
             from utils import startup_dialogs
 
             startup_dialogs.show_error(
-                tr("startup.error_title", "Support Cockpit konnte nicht gestartet werden"),
+                tr("startup.error_title", "HissTory konnte nicht gestartet werden"),
                 tr(
                     "startup.error_message",
                     "Beim Start ist ein Fehler aufgetreten:\n\n{error}\n\nDetails stehen in:\n{log}",

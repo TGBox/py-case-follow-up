@@ -20,7 +20,7 @@ class GermanTitleBug(AssertionError):
     """Raised only for the known window-title bug."""
 
 
-ENGLISH_TITLE = "Support Cockpit & Ticket Management"
+ENGLISH_TITLE = "HissTory & Ticket Management"
 NAME = "Dana Hotline"
 SIGNATURE = "Viele Grüße\nDana Hotline\nSupport-Team"
 
@@ -125,7 +125,7 @@ def test_language_and_profile(tmp_path, start_app):
     raises=GermanTitleBug,
     strict=True,
     reason=(
-        "BUG: after a restart in English the window title stays German ('Support-Cockpit & ...'): "
+        "BUG: after a restart in English the window title stays German ('HissTory & Ticket-Management'): "
         "SupportCockpitApp.__init__ sets the title before it applies the profile language."
     ),
 )

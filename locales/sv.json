@@ -59,7 +59,7 @@
     "department_title": "👥 Öppna ärenden per avdelning / ansvar",
     "dept_cases_item": "• {dept}: {count} ärenden",
     "done_suffix": "slutförda",
-    "header": "Analys & Support-Cockpit Nyckeltal",
+    "header": "Analys & HissTory Nyckeltal",
     "hours_format": "{hours} tim",
     "hours_unit": "tim",
     "medium_yellow": "🟡 Gul (Medel)",
@@ -75,10 +75,10 @@
     "report_dept_item": "- {actor}: {count} ärenden",
     "report_dept_title": "### Öppna ärenden per avdelning:",
     "report_generated_at": "Genererad: {timestamp}",
-    "report_header": "# Support Cockpit — Statistik & KPI-rapport",
+    "report_header": "# HissTory — Statistik & KPI-rapport",
     "report_open_cases": "**Öppna ärenden:** {count}",
     "report_overdue_cases": "**Förfallna uppföljningar:** {count}",
-    "report_title": "📊 Support-Cockpit KPI- & statistikrapport",
+    "report_title": "📊 HissTory KPI- & statistikrapport",
     "report_total_cases": "**Totalt antal ärenden:** {count}",
     "report_urgency_green": "- Grön (Normal): {count}",
     "report_urgency_red": "- Röd (Kritisk): {count}",
@@ -107,7 +107,7 @@
     "timeline_handover_status": "ANSVAR: {prev} -> {curr}",
     "timeline_status_completed": "STATUS: Klart",
     "timeline_status_open": "STATUS: Öppen",
-    "window_title": "Support Cockpit & Ärendehantering",
+    "window_title": "HissTory & Ärendehantering",
     "zip_backup_title": "Spara fullständig säkerhetskopia som ZIP",
     "zip_filetypes": "ZIP-arkiv"
   },
@@ -1063,7 +1063,7 @@
     "basics": {
       "title": "🚀 Grundläggande & 4 Vyer",
       "category": "Grundläggande",
-      "content": "### 🚀 Grundläggande gränssnitt & vyer\n\nSupport Cockpit erbjuder 4 specialiserade arbetsvyer som du när som helst kan växla mellan via menyn eller snabbknappar:\n\n#### 1. 🎛 Cockpit-vy (Standard, `Ctrl + 1`)\n- **Tredelad huvudlayout**:\n  - **Vänster**: Ärendelista med sökfält, snabbfilter (`[🔥 Brådskande]`, `[🔔 Uppföljningar]`, `[🏢 Internt]`), brådskandebadgar och personlig färgmarkering.\n  - **Mitten**: Ärendedetaljer, dynamiska formulärfält och integrerat verktygsfält (Uppföljning, Notering, Överlämning, Klart, Spara, Fler åtgärder).\n  - **Höger**: Flikcontainer med *Tidslinje* (kompakta kort med noteringskanal och innehåll till vänster, datum, tid och handläggare utan personikon till höger), *Bilagor & Skärmklipp* samt *BookStack Offline Wiki*.\n\n#### 2. 📋 Kanban-tavla (`Ctrl + 2`)\n- Fullständig översikt över 4 avdelningskolumner och 2 processkolumner (**6 kolumner**):\n  - 📞 **Hotline** (`hotline`)\n  - 🔧 **Teknik** (`tech`)\n  - 💻 **Utveckling** (`dev`)\n  - 👤 **Kund** (`customer`)\n  - 🔔 **Uppföljning** (`followup`)\n  - ✓ **Klart** (`completed`)\n- Varje kolumn kan fällas ihop och visar antal ärenden i rubriken.\n\n#### 3. 📊 Tabellmatris (`Ctrl + 3`)\n- Kompakt tabellvy för snabb sökning, sortering och hantering av stora volymer.\n\n#### 4. 📈 Analys & Nyckeltal (`Ctrl + 4`)\n- Statistisk instrumentpanel med nyckeltal för öppna ärenden, förfallotider, handläggningstider och belastning."
+      "content": "### 🚀 Grundläggande gränssnitt & vyer\n\nHissTory erbjuder 4 specialiserade arbetsvyer som du när som helst kan växla mellan via menyn eller snabbknappar:\n\n#### 1. 🎛 Cockpit-vy (Standard, `Ctrl + 1`)\n- **Tredelad huvudlayout**:\n  - **Vänster**: Ärendelista med sökfält, snabbfilter (`[🔥 Brådskande]`, `[🔔 Uppföljningar]`, `[🏢 Internt]`), brådskandebadgar och personlig färgmarkering.\n  - **Mitten**: Ärendedetaljer, dynamiska formulärfält och integrerat verktygsfält (Uppföljning, Notering, Överlämning, Klart, Spara, Fler åtgärder).\n  - **Höger**: Flikcontainer med *Tidslinje* (kompakta kort med noteringskanal och innehåll till vänster, datum, tid och handläggare utan personikon till höger), *Bilagor & Skärmklipp* samt *BookStack Offline Wiki*.\n\n#### 2. 📋 Kanban-tavla (`Ctrl + 2`)\n- Fullständig översikt över 4 avdelningskolumner och 2 processkolumner (**6 kolumner**):\n  - 📞 **Hotline** (`hotline`)\n  - 🔧 **Teknik** (`tech`)\n  - 💻 **Utveckling** (`dev`)\n  - 👤 **Kund** (`customer`)\n  - 🔔 **Uppföljning** (`followup`)\n  - ✓ **Klart** (`completed`)\n- Varje kolumn kan fällas ihop och visar antal ärenden i rubriken.\n\n#### 3. 📊 Tabellmatris (`Ctrl + 3`)\n- Kompakt tabellvy för snabb sökning, sortering och hantering av stora volymer.\n\n#### 4. 📈 Analys & Nyckeltal (`Ctrl + 4`)\n- Statistisk instrumentpanel med nyckeltal för öppna ärenden, förfallotider, handläggningstider och belastning."
     },
     "case_print_reporting": {
       "title": "🖨 Ärendeutskrift & Kompakt A4 PDF-export",
@@ -1168,12 +1168,12 @@
     "first_steps": {
       "title": "🐣 Kom igång & Snabbstartsguide",
       "category": "Grundläggande",
-      "content": "### 🐣 Snabbstartsguide för nya användare\n\nVälkommen till **Support Cockpit**! Denna guide tar dig steg-för-steg genom dina första åtgärder i systemet.\n\n#### Steg 1: Välj eller skapa en mottagning / kund\n- Öppna området **🏥 Mottagningar** i den övre menylinjen.\n- Kontrollera om mottagningen redan finns i listan.\n- Om inte, klicka på **+ Skapa ny mottagning** och ange kundnummer, mottagningsnamn, huvudkontaktperson och e-postadress.\n\n#### Steg 2: Skapa ditt första ärende (`Ctrl + N`)\n1. Tryck på **`Ctrl + N`** eller klicka på **+ Nytt ärende** uppe till vänster.\n2. Välj mottagning i dialogrutan.\n3. Välj ett lämpligt **formulärschema** (t.ex. *Snabbregistrering*, *Hårdvarubyte*, *Fakturering*).\n4. Ange ett kortfattat **ämne** och en beskrivning av problemet.\n5. Klicka på **💾 Skapa ärende**.\n\n#### Steg 3: Dokumentera detaljer & klistra in skärmklipp\n- Öppna ärendet i Cockpit-vyn.\n- **Klistra in skärmklipp**: Ta en skärmdump (t.ex. med `Win + Shift + S`) och tryck på **`Ctrl + V`** direkt i Cockpit. Bilden sparas omedelbart i ärendemappen och tidslinjen.\n- **Använd textmallar**: Klicka på **🧩 Textmall** (eller `Ctrl + M`) i anteckningsområdet för att infoga vanliga svarstexter med ett klick.\n\n#### Steg 4: Planera återupptagande eller tilldela handläggare\n- Om ärendet inte kan lösas omedelbart:\n  - Klicka på **🔔 Återupptagande** för att ställa in ett uppföljningsdatum med en påminnelse.\n  - ELLER ändra fältet **Ansvarig (Aktör)** i Cockpit till en annan avdelning.\n\n#### Steg 5: Slutför ärendet (`Ctrl + Shift + A`)\n- När problemet är löst, klicka på **✓ Slutförd** uppe till höger (eller tryck `Ctrl + Shift + A`).\n- Ärendet markeras som slutfört och arkiveras i tidslinjen."
+      "content": "### 🐣 Snabbstartsguide för nya användare\n\nVälkommen till **HissTory**! Denna guide tar dig steg-för-steg genom dina första åtgärder i systemet.\n\n#### Steg 1: Välj eller skapa en mottagning / kund\n- Öppna området **🏥 Mottagningar** i den övre menylinjen.\n- Kontrollera om mottagningen redan finns i listan.\n- Om inte, klicka på **+ Skapa ny mottagning** och ange kundnummer, mottagningsnamn, huvudkontaktperson och e-postadress.\n\n#### Steg 2: Skapa ditt första ärende (`Ctrl + N`)\n1. Tryck på **`Ctrl + N`** eller klicka på **+ Nytt ärende** uppe till vänster.\n2. Välj mottagning i dialogrutan.\n3. Välj ett lämpligt **formulärschema** (t.ex. *Snabbregistrering*, *Hårdvarubyte*, *Fakturering*).\n4. Ange ett kortfattat **ämne** och en beskrivning av problemet.\n5. Klicka på **💾 Skapa ärende**.\n\n#### Steg 3: Dokumentera detaljer & klistra in skärmklipp\n- Öppna ärendet i Cockpit-vyn.\n- **Klistra in skärmklipp**: Ta en skärmdump (t.ex. med `Win + Shift + S`) och tryck på **`Ctrl + V`** direkt i Cockpit. Bilden sparas omedelbart i ärendemappen och tidslinjen.\n- **Använd textmallar**: Klicka på **🧩 Textmall** (eller `Ctrl + M`) i anteckningsområdet för att infoga vanliga svarstexter med ett klick.\n\n#### Steg 4: Planera återupptagande eller tilldela handläggare\n- Om ärendet inte kan lösas omedelbart:\n  - Klicka på **🔔 Återupptagande** för att ställa in ett uppföljningsdatum med en påminnelse.\n  - ELLER ändra fältet **Ansvarig (Aktör)** i Cockpit till en annan avdelning.\n\n#### Steg 5: Slutför ärendet (`Ctrl + Shift + A`)\n- När problemet är löst, klicka på **✓ Slutförd** uppe till höger (eller tryck `Ctrl + Shift + A`).\n- Ärendet markeras som slutfört och arkiveras i tidslinjen."
     },
     "case_lifecycle": {
       "title": "🔄 Ett ärendes hela livscykel",
       "category": "Arbetsflöde",
-      "content": "### 🔄 Ett ärendes hela livscykel\n\nVarje ärende i Support Cockpit följer en tydlig fasstruktur:\n\n#### 1. Registrering & Initiering\n- Skapande manuellt via `+ Nytt ärende` (`Ctrl+N`), automatisk e-postimport (IMAP) eller Outlook-makro.\n\n#### 2. Bearbetning & Dokumentation\n- Tilldelning av ansvarig avdelning (*Support*, *Utveckling*, *Teknik*, *Kund*).\n- Loggning av alla anteckningar, samtal och skärmklipp (`Ctrl+V`) i tidslinjen.\n\n#### 3. Uppföljning & Påminnelse\n- Schemaläggning av uppföljningar med färgmärkning vid förfallna datum.\n\n#### 4. Slutförande & Arkivering\n- Markering som slutförd med möjlighet till återöppning vid behov."
+      "content": "### 🔄 Ett ärendes hela livscykel\n\nVarje ärende i HissTory följer en tydlig fasstruktur:\n\n#### 1. Registrering & Initiering\n- Skapande manuellt via `+ Nytt ärende` (`Ctrl+N`), automatisk e-postimport (IMAP) eller Outlook-makro.\n\n#### 2. Bearbetning & Dokumentation\n- Tilldelning av ansvarig avdelning (*Support*, *Utveckling*, *Teknik*, *Kund*).\n- Loggning av alla anteckningar, samtal och skärmklipp (`Ctrl+V`) i tidslinjen.\n\n#### 3. Uppföljning & Påminnelse\n- Schemaläggning av uppföljningar med färgmärkning vid förfallna datum.\n\n#### 4. Slutförande & Arkivering\n- Markering som slutförd med möjlighet till återöppning vid behov."
     },
     "convert_schema": {
       "title": "🔄 Konvertera formulärschema",
@@ -1265,7 +1265,7 @@
     "quit": "Avsluta",
     "templates": "📄 Mallar & Formulär",
     "theme": "Tema",
-    "title": " 🩺 Support-Cockpit ",
+    "title": " HissTory ",
     "windowed": "Fönsterläge (F11)"
   },
   "new_case": {
@@ -1764,13 +1764,13 @@
   },
   "splash": {
     "loading": "⏳ Läser in applikationsdata och layouter...",
-    "title": "🩺 Support-Cockpit"
+    "title": "HissTory"
   },
   "startup": {
-    "already_running_message": "Support Cockpit är redan öppet med den här arbetsytan:\n{workspace}\n\nAnvänd det öppna fönstret (det kan ligga bakom ikonen i meddelandefältet).",
-    "already_running_title": "Support Cockpit körs redan",
+    "already_running_message": "HissTory är redan öppet med den här arbetsytan:\n{workspace}\n\nAnvänd det öppna fönstret (det kan ligga bakom ikonen i meddelandefältet).",
+    "already_running_title": "HissTory körs redan",
     "error_message": "Ett fel inträffade vid start:\n\n{error}\n\nDetaljer finns i:\n{log}",
-    "error_title": "Support Cockpit kunde inte startas",
+    "error_title": "HissTory kunde inte startas",
     "seed_refused_message": "Arbetsytan innehåller riktiga data ({found}):\n{workspace}\n\n--seed och --demo skulle skriva över dem. Ange en annan mapp med --workspace, eller bekräfta med --force (då sparas först en kopia under data/backups/pre_seed_...).",
     "seed_refused_title": "Demodata skapades inte",
     "workspace_missing_message": "Den inställda arbetsytan kan inte nås:\n{missing}\n\nStarta med standardarbetsytan i stället?\n{fallback}\n\nVid ”Nej” avslutas programmet och inställningen lämnas oförändrad.",
@@ -1916,8 +1916,8 @@
     "open": "Öppna",
     "quick_capture": "Snabbanteckning",
     "quit": "Avsluta",
-    "tooltip_default": "Support-Cockpit",
-    "tooltip_due": "Support-Cockpit — {count} förfallen uppföljning(ar)"
+    "tooltip_default": "HissTory",
+    "tooltip_due": "HissTory — {count} förfallen uppföljning(ar)"
   },
   "ui_buttons": {
     "apply": "Verkställ",
@@ -2147,7 +2147,7 @@
     "test_message": "Anslutning till ntfy.sh lyckades! Mobilaviseringar är redo.",
     "test_sent_toast_msg": "Testmeddelandet skickades till ämnet '{topic}'.",
     "test_sent_toast_title": "📱 Testmeddelande skickat",
-    "test_title": "🔔 Test: Support-Cockpit",
+    "test_title": "🔔 Test: HissTory",
     "topic_label": "ntfy-ämne (Topic):",
     "topic_placeholder": "t.ex. desk-alert-8f2a9c",
     "unlock_notification_default_text": "Välkommen tillbaka! Kontrollera öppna ärenden och förfallna uppföljningar.",

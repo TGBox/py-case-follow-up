@@ -42,9 +42,12 @@ class CheckoutTaskService:
 
     @classmethod
     def add_dated_task(
-        cls, settings: CheckoutSettings, text: str, date_str: str | None = None
+        cls, settings: CheckoutSettings, text: str, date_str: str | None = None, carry_over: bool = False
     ) -> dict[str, Any]:
-        """Add a one-off dated task to the checkout settings."""
+        """Add a one-off dated task to the checkout settings.
+
+        With carry_over the task stays listed on the following days until it is done.
+        """
         cleaned_text = text.strip()
         if not cleaned_text:
             raise ValueError("Task text cannot be empty")
@@ -57,6 +60,8 @@ class CheckoutTaskService:
             "date": target_date,
             "done": False,
         }
+        if carry_over:
+            task["carry_over"] = True
         settings.dated_tasks.append(task)
         return task
 
@@ -90,6 +95,9 @@ class CheckoutTaskService:
         for task in settings.dated_tasks:
             if task.get("id") == task_id:
                 task["done"] = not bool(task.get("done"))
+                if task.get("carry_over") and task["done"]:
+                    # Keep it listed for the rest of the day it was ticked off, so a misclick can be undone
+                    task["date"] = date.today().isoformat()
                 return True
 
         return False
@@ -116,9 +124,14 @@ class CheckoutTaskService:
     def get_tasks_for_date(
         cls, settings: CheckoutSettings, date_str: str | None = None
     ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-        """Return (recurring_tasks, dated_tasks_for_date)."""
+        """Return (recurring_tasks, dated_tasks_for_date), including open carried-over tasks from earlier days."""
         target_date = date_str or date.today().isoformat()
-        dated = [t for t in settings.dated_tasks if t.get("date") == target_date]
+        dated = [
+            t
+            for t in settings.dated_tasks
+            if t.get("date") == target_date
+            or (t.get("carry_over") and not t.get("done") and str(t.get("date", "")) < target_date)
+        ]
         return list(settings.recurring_tasks), dated
 
     @classmethod

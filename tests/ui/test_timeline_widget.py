@@ -153,6 +153,23 @@ def test_add_note_with_past_time_is_sorted_in(root):
     assert w.time_picker.get() == ""
 
 
+@pytest.mark.parametrize("sequence", ["<Control-Return>", "<Control-KP_Enter>"])
+def test_ctrl_enter_adds_the_note(root, sequence):
+    received = []
+    w = _widget(root, received)
+    # The hidden test window never gets the keyboard focus, so the handler is called directly
+    assert "_on_ctrl_return" in w.note_textbox._textbox.bind(sequence)
+    w.note_textbox.insert("1.0", "per Tastatur :)")
+    assert w._on_ctrl_return() == "break"
+
+    assert [e.note for e in received[-1]] == ["per Tastatur 🙂"]
+    assert w.note_textbox.get("1.0", "end-1c") == ""
+
+    # An empty field adds nothing
+    w._on_ctrl_return()
+    assert len(received) == 1
+
+
 def test_add_note_without_time_or_with_future_time_lands_at_now(root):
     received = []
     w = _widget(root, received)

@@ -527,3 +527,21 @@ def test_checkout_task_service_get_open_tasks_for_date():
         t["done"] = True
     open_after = CheckoutTaskService.get_open_tasks_for_date(settings, "2026-11-02")
     assert [t["text"] for t in open_after] == ["Heute noch offen"]
+
+
+def test_carried_over_task_stays_listed_until_it_is_done():
+    from datetime import date
+
+    today = date.today().isoformat()
+    settings = CheckoutSettings()
+    correction = CheckoutTaskService.add_dated_task(settings, "Pause nachtragen", "2020-01-01", carry_over=True)
+    CheckoutTaskService.add_dated_task(settings, "Nur an dem Tag", "2020-01-01")
+
+    settings = CheckoutSettings.from_dict(settings.to_dict())
+    assert [t["id"] for t in CheckoutTaskService.get_tasks_for_date(settings, today)[1]] == [correction["id"]]
+    assert correction["id"] in [t["id"] for t in CheckoutTaskService.get_open_tasks_for_date(settings, today)]
+
+    # Ticked off it is still shown today (undo), but not on later days
+    CheckoutTaskService.toggle_task(settings, correction["id"])
+    assert [t["id"] for t in CheckoutTaskService.get_tasks_for_date(settings, today)[1]] == [correction["id"]]
+    assert CheckoutTaskService.get_tasks_for_date(settings, "2999-01-01")[1] == []

@@ -15,9 +15,15 @@ from constants import (
 from models.case import Case, CaseCustomer
 from models.profile import UISettings
 from services.anonymizer_service import PiiAnonymizer
-from utils.icon_utils import clear_icon_cache, get_icon
+from utils.icon_utils import (
+    clear_icon_cache,
+    get_app_icon_ctk,
+    get_app_icon_path,
+    get_icon,
+    load_app_icon_pil,
+)
 from utils.security import load_env_file, normalize_url, resolve_secret
-from utils.ui_utils import enable_textbox_cursor_autoscroll, get_app_monitor_bounds, truncate_text_to_width
+from utils.ui_utils import apply_app_icon, enable_textbox_cursor_autoscroll, get_app_monitor_bounds, truncate_text_to_width
 
 ICON_KEYS = [ICON_KEY_USER, ICON_KEY_BELL, ICON_KEY_HELP, ICON_KEY_THEME, ICON_KEY_QUIT, ICON_KEY_COPY]
 
@@ -137,6 +143,35 @@ def test_icon_renders_in_dark_mode(root, icon_cache):
         assert getattr(label, "_label", label).cget("image")
     finally:
         ctk.set_appearance_mode(previous)
+
+
+def test_app_icon_helpers_load_cache_and_handle_missing(icon_cache):
+    icon_path = get_app_icon_path()
+    assert icon_path is not None and icon_path.name == "HissTory.ico" and icon_path.is_file()
+
+    pil_img = load_app_icon_pil((64, 64))
+    assert pil_img is not None and pil_img.size == (64, 64) and pil_img.mode == "RGBA"
+
+    ctk_img1 = get_app_icon_ctk((24, 24))
+    ctk_img2 = get_app_icon_ctk((24, 24))
+    assert ctk_img1 is not None and ctk_img2 is not None
+    assert ctk_img1._light_image is ctk_img2._light_image
+    clear_icon_cache()
+    ctk_img3 = get_app_icon_ctk((24, 24))
+    assert ctk_img3 is not None and ctk_img3._light_image is not ctk_img1._light_image
+
+    with patch("utils.icon_utils.get_app_icon_path", return_value=None):
+        clear_icon_cache()
+        assert load_app_icon_pil((64, 64)) is None
+        assert get_app_icon_ctk((24, 24)) is None
+
+
+def test_apply_app_icon_sets_window_icon(root):
+    assert apply_app_icon(root, set_default=True) is True
+    assert getattr(root, "_iconbitmap_method_called", False) is True
+
+    with patch("utils.icon_utils.get_app_icon_path", return_value=None):
+        assert apply_app_icon(root) is False
 
 
 # --- ui_utils helpers / popup settings -------------------------------------------

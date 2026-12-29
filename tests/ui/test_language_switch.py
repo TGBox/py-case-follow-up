@@ -116,9 +116,9 @@ def test_app_retitles_window_when_language_changes(config):
     app = SupportCockpitApp(config)
     try:
         expected = {
-            "en": "Support Cockpit & Ticket Management",
-            "sv": "Support Cockpit & Ärendehantering",
-            "de": "Support-Cockpit & Ticket Management",
+            "en": "HissTory & Ticket Management",
+            "sv": "HissTory & Ärendehantering",
+            "de": "HissTory & Ticket-Management",
         }
         for lang, title in expected.items():
             get_i18n().current_language = lang

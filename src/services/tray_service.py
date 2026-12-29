@@ -10,7 +10,6 @@ import pystray  # type: ignore
 
 from constants import (
     APP_ID_NOTIFICATION,
-    APP_NAME,
     NOTIFICATION_DURATION_SHORT,
     TRAY_BADGE_COLOR,
     TRAY_BADGE_FONT_NAME,
@@ -31,6 +30,7 @@ from constants import (
     TRAY_TRANSPARENT_PIXEL,
 )
 from services.i18n_service import tr
+from utils.icon_utils import load_app_icon_pil
 
 logger = logging.getLogger("SupportCockpit")
 
@@ -44,18 +44,24 @@ def _create_tray_icon_image(badge_count: int = 0) -> Image.Image:  # pyright: ig
     # (`Image.Image` is Pillow's standard, correct way to type an image).
     """Generate a tray icon image with an optional red notification badge.
 
-    The base icon is a medical-cross style icon matching the app's 🩺 theme.
+    Uses the bundled HissTory.ico asset when available, falling back to a
+    procedural rounded teal square with a white cross if the asset is missing.
     When badge_count > 0, a red circle with the count is drawn in the top-right corner.
     """
-    img = Image.new(TRAY_IMAGE_MODE, (TRAY_ICON_SIZE, TRAY_ICON_SIZE), TRAY_TRANSPARENT_PIXEL)
-    draw = ImageDraw.Draw(img)
+    base_img = load_app_icon_pil((TRAY_ICON_SIZE, TRAY_ICON_SIZE))
+    if base_img is not None:
+        img = base_img.copy()
+        draw = ImageDraw.Draw(img)
+    else:
+        img = Image.new(TRAY_IMAGE_MODE, (TRAY_ICON_SIZE, TRAY_ICON_SIZE), TRAY_TRANSPARENT_PIXEL)
+        draw = ImageDraw.Draw(img)
 
-    # Base icon: rounded teal/green square with a white cross
-    draw.rounded_rectangle(TRAY_BASE_RECT, radius=TRAY_BASE_RADIUS, fill=TRAY_BG_COLOR)
+        # Fallback icon: rounded teal/green square with a white cross
+        draw.rounded_rectangle(TRAY_BASE_RECT, radius=TRAY_BASE_RADIUS, fill=TRAY_BG_COLOR)
 
-    # White cross in the center
-    draw.rectangle(TRAY_CROSS_VBAR, fill=TRAY_CROSS_COLOR)  # vertical bar
-    draw.rectangle(TRAY_CROSS_HBAR, fill=TRAY_CROSS_COLOR)  # horizontal bar
+        # White cross in the center
+        draw.rectangle(TRAY_CROSS_VBAR, fill=TRAY_CROSS_COLOR)  # vertical bar
+        draw.rectangle(TRAY_CROSS_HBAR, fill=TRAY_CROSS_COLOR)  # horizontal bar
 
     # Badge overlay
     if badge_count > 0:
@@ -137,7 +143,7 @@ class TrayService:
 
         image = _create_tray_icon_image(self._badge_count)
         self._icon = pystray.Icon(
-            name=APP_NAME,
+            name=APP_ID_NOTIFICATION,
             icon=image,
             title=self._get_tooltip(),
             menu=menu,
@@ -183,7 +189,7 @@ class TrayService:
                 pass
 
     def _checkout_menu_text(self, item: pystray.MenuItem | None = None) -> str:
-        visible = bool(self._is_checkout_visible()) if self._is_checkout_visible else False
+        visible = self._is_checkout_visible() if self._is_checkout_visible else False
         if visible:
             return tr("tray.checkout_hide", "Feierabend-Begleiter ausblenden")
         return tr("tray.checkout_show", "Feierabend-Begleiter anzeigen")
@@ -289,8 +295,8 @@ class TrayService:
             else ""
         )
         if self._badge_count > 0:
-            return f"{on_call_prefix}{tr('tray.tooltip_due', 'Support-Cockpit — {count} fällige Wiedervorlage(n)', count=self._badge_count)}"
-        return f"{on_call_prefix}{tr('tray.tooltip_default', 'Support-Cockpit')}"
+            return f"{on_call_prefix}{tr('tray.tooltip_due', 'HissTory — {count} fällige Wiedervorlage(n)', count=self._badge_count)}"
+        return f"{on_call_prefix}{tr('tray.tooltip_default', 'HissTory')}"
 
     def _handle_restore(self, icon: pystray.Icon | None = None, item: pystray.MenuItem | None = None) -> None:
         if self._on_restore:

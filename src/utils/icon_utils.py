@@ -7,13 +7,17 @@ centering, eliminating font-fallback baseline misalignment on Windows.
 from __future__ import annotations
 
 import os
+import sys
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import customtkinter as ctk
 from PIL import Image, ImageDraw, ImageFont
 
 from constants import (
+    APP_ICON_ASSETS_DIRNAME,
+    APP_ICON_FILENAME,
     COLOR_ICON_DARK_DEFAULT,
     COLOR_ICON_LIGHT_DEFAULT,
     COLOR_ICON_WHITE,
@@ -35,6 +39,7 @@ from constants import (
 )
 
 _PIL_ICON_CACHE: dict[tuple[str, tuple[int, int], str, str], tuple[Any, Any]] = {}
+_APP_ICON_PIL_CACHE: dict[tuple[int, int], Any] = {}
 
 WINDIR = os.environ.get("WINDIR", "C:\\Windows")
 MDL2_PATH = os.path.join(WINDIR, "Fonts", "segmdl2.ttf")
@@ -367,6 +372,48 @@ def get_icon(
     )
 
 
+def get_app_icon_path() -> Path | None:
+    """Returns the resolved path to the bundled HissTory app icon (.ico), or None."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        bundled = Path(getattr(sys, "_MEIPASS", "")) / APP_ICON_ASSETS_DIRNAME / APP_ICON_FILENAME
+        if bundled.is_file():
+            return bundled
+    repo_icon = Path(__file__).resolve().parent.parent.parent / APP_ICON_ASSETS_DIRNAME / APP_ICON_FILENAME
+    if repo_icon.is_file():
+        return repo_icon
+    return None
+
+
+def load_app_icon_pil(size: tuple[int, int] | None = None) -> Any:
+    """Loads the HissTory app icon as an RGBA PIL image, optionally resized."""
+    icon_path = get_app_icon_path()
+    if icon_path is None:
+        return None
+    try:
+        raw_img: Any = Image.open(icon_path)
+        try:
+            rgba = raw_img.convert("RGBA")
+        finally:
+            raw_img.close()
+        if size is not None and rgba.size != size:
+            rgba = rgba.resize(size, Image.Resampling.LANCZOS)
+        return rgba
+    except Exception:
+        return None
+
+
+def get_app_icon_ctk(size: tuple[int, int]) -> ctk.CTkImage | None:
+    """Returns a cached RobustCTkImage for the HissTory app icon at *size*."""
+    cached = _APP_ICON_PIL_CACHE.get(size)
+    if cached is None:
+        cached = load_app_icon_pil(size)
+        if cached is None:
+            return None
+        _APP_ICON_PIL_CACHE[size] = cached
+    return RobustCTkImage(light_image=cached, dark_image=cached, size=size)
+
+
 def clear_icon_cache() -> None:
     """Clears the icon cache."""
     _PIL_ICON_CACHE.clear()
+    _APP_ICON_PIL_CACHE.clear()

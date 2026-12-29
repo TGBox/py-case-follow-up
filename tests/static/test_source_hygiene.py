@@ -266,32 +266,47 @@ def test_spec_file_bundles_locales():
     assert "('locales', 'locales')" in spec or '("locales", "locales")' in spec
 
 
+def test_spec_file_bundles_app_icon():
+    spec = (REPO / "py-case-follow-up.spec").read_text(encoding="utf-8")
+    assert "('assets/HissTory.ico', 'assets')" in spec or '("assets/HissTory.ico", "assets")' in spec
+    assert "name='HissTory'" in spec or 'name="HissTory"' in spec
+    assert "icon=['assets/HissTory.ico']" in spec or 'icon=["assets/HissTory.ico"]' in spec
+
+
 def _stale_build_inputs(exe_path: Path) -> list[str]:
     """Build inputs newer than the executable (dist/ is a gitignored local leftover)."""
     exe_mtime = exe_path.stat().st_mtime
-    inputs = [REPO / "py-case-follow-up.spec", *sorted((REPO / "locales").glob("*.json"))]
+    inputs = [
+        REPO / "py-case-follow-up.spec",
+        REPO / "assets" / "HissTory.ico",
+        *sorted((REPO / "locales").glob("*.json")),
+    ]
     return [str(p.relative_to(REPO)) for p in inputs if p.exists() and p.stat().st_mtime > exe_mtime]
 
 
 def test_built_executable_contains_locales():
-    """If a current dist/py-case-follow-up.exe exists, verify all locale files are bundled.
+    """If a current dist/HissTory.exe exists, verify all locale files and app icon are bundled.
 
-    Skips without a build or with a build older than spec/locales. A current
-    build that misses a locale is a real packaging bug and fails.
+    Skips without a build or with a build older than spec/locales/icon. A current
+    build that misses a locale or the icon is a real packaging bug and fails.
     """
-    exe_path = REPO / "dist" / "py-case-follow-up.exe"
+    exe_path = REPO / "dist" / "HissTory.exe"
     if not exe_path.exists():
-        pytest.skip(f"dist/py-case-follow-up.exe has not been built yet - build it with: {REBUILD_HINT}")
+        pytest.skip(f"dist/HissTory.exe has not been built yet - build it with: {REBUILD_HINT}")
     stale_inputs = _stale_build_inputs(exe_path)
     if stale_inputs:
         pytest.skip(
-            f"dist/py-case-follow-up.exe is older than {', '.join(stale_inputs)} - "
+            f"dist/HissTory.exe is older than {', '.join(stale_inputs)} - "
             f"rebuild to make this test meaningful: {REBUILD_HINT}"
         )
 
     from PyInstaller.archive.readers import CArchiveReader  # type: ignore
 
     reader = CArchiveReader(str(exe_path))
+    assert any("hisstory.ico" in k.lower() for k in reader.toc), (
+        "assets/HissTory.ico missing from an up-to-date build - check the datas entry in "
+        "py-case-follow-up.spec."
+    )
     locale_entries = [k for k in reader.toc if "locale" in k.lower()]
     for lang in ("de", "en", "sv"):
         assert any(f"{lang}.json" in k for k in locale_entries), (

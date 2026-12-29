@@ -1377,7 +1377,7 @@ class UiSettingsTabMixin:
             return
         from services.ntfy_service import NtfyService
         from ui.widgets.toast_notification import ToastNotification
-        test_title = tr("ntfy.test_title", "🔔 Test: Support-Cockpit")
+        test_title = tr("ntfy.test_title", "🔔 Test: HissTory")
         test_msg = tr("ntfy.test_message", "Verbindung zu ntfy.sh erfolgreich! Smartphone-Push ist einsatzbereit.")
         success = NtfyService.send_notification(
             topic=topic,

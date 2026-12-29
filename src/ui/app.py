@@ -103,6 +103,8 @@ from constants import (
     SECONDS_PER_MINUTE,
     PAD_MD,
     PAD_SM,
+    PAD_SPLASH_ICON,
+    PAD_SPLASH_MSG,
     PAD_SPLASH_TITLE,
     PAD_XS,
     SPLASH_DIMENSIONS,
@@ -138,12 +140,15 @@ from constants import (
     ICON_KEY_USER,
     ICON_KEY_WINDOWED,
     ICON_SIZE_HEADER,
+    ICON_SIZE_MENU_BRAND,
+    ICON_SIZE_SPLASH,
     TOOLTIP_SHORT_DELAY_MS,
     get_localized_menu_options_stammdaten,
     get_localized_menu_options_vorlagen,
 )
 
-from utils.icon_utils import get_icon
+from utils.icon_utils import get_app_icon_ctk, get_icon
+from utils.ui_utils import apply_app_icon, set_windows_app_user_model_id
 
 from services.storage_service import StorageService
 from services.scoring_service import ScoringService
@@ -210,9 +215,12 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
         font_scale = getattr(self.profile.ui_settings, "font_scale", DEFAULT_FONT_SCALE)
         ctk.set_widget_scaling(font_scale)
 
+        set_windows_app_user_model_id()
+
         super().__init__()
         # Immediately withdraw to prevent any brief flash of unrendered/half-configured layout
         self.withdraw()
+        apply_app_icon(self, set_default=True)
 
         # Set Theme
         theme_mode = self.profile.ui_settings.theme
@@ -452,10 +460,18 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
             frame = ctk.CTkFrame(win, fg_color=COLOR_SPLASH_BG, border_width=1, border_color=COLOR_SPLASH_BORDER)
             frame.pack(fill="both", expand=True)
 
-            self.splash_title_lbl = ctk.CTkLabel(frame, text=tr("splash.title", "🩺 Support-Cockpit"), font=ctk.CTkFont(size=FONT_SIZE_SPLASH, weight="bold"), text_color=COLOR_SPLASH_BORDER)
+            splash_icon = get_app_icon_ctk(ICON_SIZE_SPLASH)
+            self._splash_icon_image = splash_icon
+            if splash_icon is not None:
+                self.splash_icon_lbl = ctk.CTkLabel(frame, text="", image=splash_icon)
+                self.splash_icon_lbl.pack(pady=PAD_SPLASH_ICON)
+            else:
+                self.splash_icon_lbl = None
+
+            self.splash_title_lbl = ctk.CTkLabel(frame, text=tr("splash.title", "HissTory"), font=ctk.CTkFont(size=FONT_SIZE_SPLASH, weight="bold"), text_color=COLOR_SPLASH_BORDER)
             self.splash_title_lbl.pack(pady=PAD_SPLASH_TITLE)
             self.splash_msg_lbl = ctk.CTkLabel(frame, text=tr("splash.loading", "⏳ Anwendungsdaten und Layouts werden geladen..."), font=ctk.CTkFont(size=FONT_SIZE_BODY), text_color=COLOR_MUTED_LABEL)
-            self.splash_msg_lbl.pack()
+            self.splash_msg_lbl.pack(pady=PAD_SPLASH_MSG)
 
             win.deiconify()
             win.attributes("-topmost", True)
@@ -483,6 +499,7 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
         except Exception:
             pass
         self._maximize_window()
+        apply_app_icon(self)
         # Re-applied after mapping: the dark title bar is a window-manager
         # attribute, and the handle only becomes meaningful once the window exists.
         self.apply_windows_theme(dark)
@@ -537,7 +554,15 @@ class SupportCockpitApp(DialogLaunchersMixin, ctk.CTk):
         menu_frame = self.menu_frame
 
         # App Title
-        ctk.CTkLabel(menu_frame, text=tr("menu.title", " 🩺 Support-Cockpit "), font=ctk.CTkFont(size=FONT_SIZE_SUBTITLE, weight="bold")).pack(side="left", padx=PAD_LG, pady=PAD_SM)
+        brand_icon = get_app_icon_ctk(ICON_SIZE_MENU_BRAND)
+        self._menu_brand_icon = brand_icon
+        ctk.CTkLabel(
+            menu_frame,
+            text=tr("menu.title", " HissTory "),
+            image=brand_icon,
+            compound="left",
+            font=ctk.CTkFont(size=FONT_SIZE_SUBTITLE, weight="bold"),
+        ).pack(side="left", padx=PAD_LG, pady=PAD_SM)
 
         # Layout Switcher
         ctk.CTkLabel(menu_frame, text=tr("menu.layout", "Layout:")).pack(side="left", padx=(PAD_LG, PAD_CONTAINER), pady=PAD_SM)

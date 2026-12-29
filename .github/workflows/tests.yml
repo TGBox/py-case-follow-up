@@ -85,8 +85,8 @@ jobs:
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: py-case-follow-up-exe
-          path: dist/py-case-follow-up.exe
+          name: HissTory-exe
+          path: dist/HissTory.exe
           retention-days: 14
           if-no-files-found: error
 

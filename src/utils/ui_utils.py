@@ -7,6 +7,8 @@ import tkinter as tk
 import customtkinter as ctk
 
 from constants import (
+    APP_ICON_WINDOW_SIZE,
+    APP_USER_MODEL_ID,
     WIN_DWMWA_USE_IMMERSIVE_DARK_MODE,
     WIN_DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1,
     WIN_SWP_REFRESH_FRAME,
@@ -470,11 +472,77 @@ def patch_ctk_toplevel_titlebar() -> None:
     ctk.CTkToplevel._titlebar_patch_applied = True  # pyright: ignore[reportAttributeAccessIssue]
 
 
+def set_windows_app_user_model_id(app_id: str = APP_USER_MODEL_ID) -> bool:
+    """Sets the Windows taskbar AppUserModelID so the app uses its own icon and grouping."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        shell32 = ctypes.windll.shell32  # pyright: ignore[reportAttributeAccessIssue]
+        shell32.SetCurrentProcessExplicitAppUserModelID.argtypes = [wintypes.LPCWSTR]
+        shell32.SetCurrentProcessExplicitAppUserModelID.restype = ctypes.c_long
+        return int(shell32.SetCurrentProcessExplicitAppUserModelID(app_id)) == 0
+    except Exception:
+        return False
+
+
+def apply_app_icon(window: Any, *, set_default: bool = False) -> bool:
+    """Applies the HissTory window icon without mapping, updating, or deiconifying *window*."""
+    from utils.icon_utils import get_app_icon_path, load_app_icon_pil
+
+    ico_path = get_app_icon_path()
+    if ico_path is None:
+        return False
+    try:
+        if sys.platform == "win32":
+            if set_default:
+                window.iconbitmap(default=str(ico_path))
+            window.iconbitmap(str(ico_path))
+            return True
+
+        from PIL import ImageTk
+
+        img = load_app_icon_pil(APP_ICON_WINDOW_SIZE)
+        if img is None:
+            return False
+        photo = ImageTk.PhotoImage(img, master=window)
+        window._app_icon_photo = photo
+        window.wm_iconphoto(set_default, photo)
+        return True
+    except Exception:
+        return False
+
+
+def patch_ctk_toplevel_icon() -> None:
+    """Replaces CustomTkinter's delayed icon override so windows keep HissTory.ico."""
+    if getattr(ctk.CTkToplevel, "_icon_patch_applied", False):
+        return
+
+    orig_ctk_icon = getattr(ctk.CTk, "_windows_set_titlebar_icon", None)
+    orig_top_icon = getattr(ctk.CTkToplevel, "_windows_set_titlebar_icon", None)
+
+    def _make_setter(orig: Any) -> Any:
+        def _set_icon(self: Any) -> None:
+            if getattr(self, "_iconbitmap_method_called", False):
+                return
+            if not apply_app_icon(self) and callable(orig):
+                orig(self)
+
+        return _set_icon
+
+    ctk.CTk._windows_set_titlebar_icon = _make_setter(orig_ctk_icon)  # pyright: ignore[reportAttributeAccessIssue]
+    ctk.CTkToplevel._windows_set_titlebar_icon = _make_setter(orig_top_icon)  # pyright: ignore[reportAttributeAccessIssue]
+    ctk.CTkToplevel._icon_patch_applied = True  # pyright: ignore[reportAttributeAccessIssue]
+
+
 # Automatically apply patches on import
 patch_ctk_scrollable_frame()
 patch_ctk_tabview()
 patch_ctk_rendering()
 patch_ctk_toplevel_titlebar()
+patch_ctk_toplevel_icon()
 
 
 

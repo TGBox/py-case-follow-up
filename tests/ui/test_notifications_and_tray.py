@@ -483,6 +483,36 @@ def test_tray_service_on_call_menu_and_tooltip():
     assert not is_active[0]
 
 
+def test_tray_icon_uses_hisstory_asset_and_overlays_badge(monkeypatch):
+    from services import tray_service as tray_module
+    from utils.icon_utils import load_app_icon_pil
+
+    expected_base = load_app_icon_pil((tray_module.TRAY_ICON_SIZE, tray_module.TRAY_ICON_SIZE))
+    assert expected_base is not None
+
+    img_plain = tray_module._create_tray_icon_image(0)
+    assert img_plain.size == expected_base.size
+    assert img_plain.tobytes() == expected_base.tobytes()
+
+    img_badge = tray_module._create_tray_icon_image(3)
+    assert img_badge.size == expected_base.size
+    assert img_badge.tobytes() != img_plain.tobytes()
+
+    # Fallback when icon asset is missing
+    monkeypatch.setattr(tray_module, "load_app_icon_pil", lambda size=None: None)
+    img_fallback = tray_module._create_tray_icon_image(0)
+    assert img_fallback.size == (tray_module.TRAY_ICON_SIZE, tray_module.TRAY_ICON_SIZE)
+    assert img_fallback.tobytes() != expected_base.tobytes()
+
+
+def test_tray_tooltip_uses_hisstory_branding():
+    service = TrayService()
+    assert "HissTory" in service._get_tooltip()
+    service._badge_count = 4
+    tooltip_due = service._get_tooltip()
+    assert "HissTory" in tooltip_due and "4" in tooltip_due
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="native toasts only on Windows")
 def test_toast_notification_dispatches_native_when_win(root):
     """On Windows the OS shows the toast; the card is not built at all (it used to be built and thrown away)."""

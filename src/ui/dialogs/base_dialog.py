@@ -52,6 +52,8 @@ class BaseDialog(ctk.CTkToplevel):
         width, height = size[0], size[1]
         self._title_factory = title_factory
         self.title(title)
+        from utils.ui_utils import apply_app_icon
+        apply_app_icon(self)
         self.geometry(f"{width}x{height}")
 
         if resizable:

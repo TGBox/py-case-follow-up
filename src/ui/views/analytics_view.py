@@ -67,7 +67,7 @@ class AnalyticsView(ctk.CTkFrame):
 
         self.top_bar_title = ctk.CTkLabel(
             top_bar,
-            text=tr("analytics.header", "Auswertungen & Support Cockpit KPIs"),
+            text=tr("analytics.header", "Auswertungen & HissTory Kennzahlen"),
             font=ctk.CTkFont(size=FONT_SIZE_H2, weight="bold")
         )
         self.top_bar_title.pack(side="left")
@@ -280,7 +280,7 @@ class AnalyticsView(ctk.CTkFrame):
         pct_comp = (len(completed_cases)/total_count*100 if total_count else 0)
         vip_pct = (len(vip_cases)/total_count*100 if total_count else 0)
         lines = [
-            tr("analytics.report_header", "# Support Cockpit — Statistik & Kennzahlen Bericht"),
+            tr("analytics.report_header", "# HissTory — Statistik & Kennzahlen Bericht"),
             tr("analytics.report_total_cases", "**Fälle Gesamt:** {count}", count=total_count),
             tr("analytics.report_open_cases", "**Offene Fälle:** {count}", count=len(open_cases)),
             tr("analytics.report_completed_cases", "**Erledigte Fälle:** {count} ({pct}%)", count=len(completed_cases), pct=f"{pct_comp:.1f}"),
@@ -319,7 +319,7 @@ class AnalyticsView(ctk.CTkFrame):
     def refresh_ui_labels(self):
         from services.i18n_service import tr
         if hasattr(self, "top_bar_title"):
-            self.top_bar_title.configure(text=tr("analytics.header", "Auswertungen & Support Cockpit KPIs"))
+            self.top_bar_title.configure(text=tr("analytics.header", "Auswertungen & HissTory Kennzahlen"))
         if hasattr(self, "copy_report_btn"):
             self.copy_report_btn.configure(text=tr("analytics.copy_report_btn", "Statistik-Bericht kopieren"))
         self.render_dashboard()

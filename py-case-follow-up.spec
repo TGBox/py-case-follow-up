@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_data_files
 
-datas = [('data_examples', 'data_examples'), ('locales', 'locales'), ('pyproject.toml', '.')]
+datas = [('data_examples', 'data_examples'), ('locales', 'locales'), ('pyproject.toml', '.'), ('assets/HissTory.ico', 'assets')]
 datas += collect_data_files('customtkinter')
 
 a = Analysis(
@@ -33,7 +33,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='py-case-follow-up',
+    name='HissTory',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -46,6 +46,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['assets/py-case-follow-up.ico'],
+    icon=['assets/HissTory.ico'],
 )
 

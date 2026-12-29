@@ -91,6 +91,7 @@ from constants import (
     ICON_KEY_SETTINGS,
     ICON_KEY_UNDOCK,
     ICON_SIZE_ACTION,
+    LABEL_TIME_RANGE_DASH,
     LABEL_WIDTH_TRANSIT_LINE,
     PAD_MD,
     PAD_NONE,
@@ -100,6 +101,7 @@ from constants import (
     TRANSIT_ALERTS_BODY_HEIGHT,
     TRANSIT_PLANNED_WINDOW_BEFORE_MINUTES,
     TRANSIT_REFRESH_INTERVAL_MS,
+    ENTRY_WIDTH_CHECKOUT_DATE,
     ENTRY_WIDTH_CHECKOUT_LEAD,
     FONT_SIZE_TITLE,
     CHECKOUT_TAB_MAX_DEPARTURES,
@@ -677,7 +679,71 @@ class CheckoutPanelWidget(ctk.CTkFrame):
         )
         self.new_task_btn.pack(side="right")
 
+        self._setup_break_form(tab)
         self.render_tasks()
+
+    def _setup_break_form(self, parent: Any) -> None:
+        """Quick entry for a break that still has to be added to the time tracking."""
+        card = ctk.CTkFrame(parent, fg_color=COLOR_CHECKOUT_CARD_BG, corner_radius=CORNER_RADIUS_SM)
+        card.pack(fill="x", padx=PAD_XS, pady=(PAD_NONE, PAD_XS))
+
+        top_row = ctk.CTkFrame(card, fg_color=COLOR_TRANSPARENT)
+        top_row.pack(fill="x", padx=PAD_SM, pady=(PAD_XS, PAD_NONE))
+        ctk.CTkLabel(
+            top_row,
+            text=tr("checkout_panel.break_title", "☕ Pause nachtragen"),
+            font=ctk.CTkFont(size=FONT_SIZE_SM, weight=FONT_WEIGHT_BOLD),
+            anchor="w",
+        ).pack(side="left")
+
+        fields = ctk.CTkFrame(card, fg_color=COLOR_TRANSPARENT)
+        fields.pack(fill="x", padx=PAD_SM, pady=(PAD_XS, PAD_SM))
+
+        def add_entry(width: int, placeholder: str) -> ctk.CTkEntry:
+            entry = ctk.CTkEntry(
+                fields, width=width, placeholder_text=placeholder, font=ctk.CTkFont(size=FONT_SIZE_SM), justify="center"
+            )
+            entry.bind("<Return>", lambda _e: self._on_add_break())
+            entry.bind("<KP_Enter>", lambda _e: self._on_add_break())
+            return entry
+
+        # Empty means today, so a panel left open overnight never offers a stale date
+        self.break_date_entry = add_entry(ENTRY_WIDTH_CHECKOUT_DATE, tr("checkout_panel.break_date_placeholder", "heute"))
+        self.break_date_entry.pack(side="left", padx=(PAD_NONE, PAD_SM))
+        self.break_from_entry = add_entry(ENTRY_WIDTH_CHECKOUT_LEAD, tr("checkout_panel.break_from_placeholder", "von"))
+        self.break_from_entry.pack(side="left")
+        ctk.CTkLabel(fields, text=LABEL_TIME_RANGE_DASH, font=ctk.CTkFont(size=FONT_SIZE_SM)).pack(side="left", padx=PAD_XS)
+        self.break_to_entry = add_entry(ENTRY_WIDTH_CHECKOUT_LEAD, tr("checkout_panel.break_to_placeholder", "bis"))
+        self.break_to_entry.pack(side="left")
+        self._break_entry_border = self.break_date_entry.cget("border_color")
+
+        # Created last so Tab runs through the fields before it reaches the button
+        self.break_add_btn = ctk.CTkButton(
+            top_row,
+            text=tr("checkout_panel.break_btn_add", "Eintragen"),
+            command=self._on_add_break,
+            width=BTN_WIDTH_ACTION_SM,
+            height=BTN_HEIGHT_CHECKOUT_ACTION,
+            fg_color=COLOR_SUCCESS,
+            hover_color=COLOR_SUCCESS_HOVER,
+        )
+        self.break_add_btn.pack(side="right")
+
+        from ui.widgets.ctk_tooltip import CTkTooltip
+
+        CTkTooltip(
+            self.break_date_entry,
+            tr(
+                "checkout_panel.break_date_tooltip",
+                "Tag der Pause, z. B. 28.12. oder 28.12.2026. Leer = heute.",
+            ),
+        )
+        time_tooltip = tr(
+            "checkout_panel.break_time_tooltip",
+            "Uhrzeit, z. B. 12, 1230 oder 12:30. Enter trägt die Pause ein.",
+        )
+        CTkTooltip(self.break_from_entry, time_tooltip)
+        CTkTooltip(self.break_to_entry, time_tooltip)
 
     def render_tasks(self) -> None:
         """Render recurring and dated tasks into the scrollable view."""
@@ -784,6 +850,70 @@ class CheckoutPanelWidget(ctk.CTkFrame):
             return
         CheckoutTaskService.add_dated_task(self.settings, text, date.today().isoformat())
         self.new_task_entry.delete(0, "end")
+        self._persist_settings()
+        self.render_tasks()
+
+    @staticmethod
+    def _parse_break_date(text: str, today: date) -> date:
+        """Parses "28.12.", "28.12.26" or "28.12.2026"; empty means today. Anything else raises ValueError.
+
+        Without a year the latest such day up to today is meant, so "30.12." typed in January is last year's.
+        """
+        text = text.strip()
+        if not text:
+            return today
+        m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{4}|\d{2})?)?", text)
+        if not m:
+            raise ValueError(text)
+        day, month = int(m.group(1)), int(m.group(2))
+        if m.group(3):
+            year = int(m.group(3))
+            return date(year if year >= 100 else 2000 + year, month, day)
+        parsed = date(today.year, month, day)
+        return parsed if parsed <= today else date(today.year - 1, month, day)
+
+    def _on_add_break(self) -> None:
+        """Turns the break form into a task that stays listed until it is ticked off."""
+        entries = (self.break_date_entry, self.break_from_entry, self.break_to_entry)
+        for entry in entries:
+            entry.configure(border_color=self._break_entry_border)
+
+        invalid: list[ctk.CTkEntry] = []
+        today = date.today()
+        day = today
+        try:
+            day = self._parse_break_date(self.break_date_entry.get(), today)
+        except ValueError:
+            invalid.append(self.break_date_entry)
+        times: list[dt_time] = []
+        for entry in entries[1:]:
+            try:
+                parsed = self._parse_planned_time(entry.get())
+            except ValueError:
+                parsed = None
+            if parsed is None:
+                invalid.append(entry)
+            else:
+                times.append(parsed)
+        if len(times) == 2 and times[1] <= times[0]:
+            invalid.append(self.break_to_entry)
+        if invalid:
+            for entry in invalid:
+                entry.configure(border_color=COLOR_DANGER)
+            invalid[0].focus_set()
+            return
+
+        text = tr(
+            "checkout_panel.break_task_text",
+            "Pause nachtragen: {date}, {start}–{end} Uhr",
+            date=day.strftime("%d.%m.%Y"),
+            start=times[0].strftime("%H:%M"),
+            end=times[1].strftime("%H:%M"),
+        )
+        CheckoutTaskService.add_dated_task(self.settings, text, today.isoformat(), carry_over=True)
+        self.focus_set()  # brings the placeholders back
+        for entry in entries:
+            entry.delete(0, "end")
         self._persist_settings()
         self.render_tasks()
 

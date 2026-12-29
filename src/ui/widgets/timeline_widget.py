@@ -156,6 +156,8 @@ class TimelineWidget(ctk.CTkFrame):
         self.note_textbox.pack(fill="x", padx=PAD_SM, pady=(PAD_NONE, PAD_XS))
         from utils.smiley_utils import enable_smiley_shortcuts
         enable_smiley_shortcuts(self.note_textbox)
+        self.note_textbox.bind("<Control-Return>", self._on_ctrl_return)
+        self.note_textbox.bind("<Control-KP_Enter>", self._on_ctrl_return)
 
         # Griff unter dem Feld: nach unten ziehen macht es hoeher. Die Hoehe
         # landet wie die Spaltenbreiten im Profil (ui_settings).
@@ -551,6 +553,13 @@ class TimelineWidget(ctk.CTkFrame):
                 text_color=COLOR_MUTED_LABEL,
                 height=LABEL_HEIGHT_SM,
             ).pack(anchor="w", pady=(PAD_XS, PAD_NONE))
+
+    def _on_ctrl_return(self, _event: Any = None) -> str:
+        from utils.smiley_utils import convert_smiley_before_cursor
+        # With the mouse, leaving the field finishes a trailing smiley; the shortcut never leaves it.
+        convert_smiley_before_cursor(self.note_textbox._textbox)
+        self.on_add_note()
+        return "break"  # no line break in the emptied field
 
     def on_add_note(self):
         text = self.note_textbox.get("1.0", "end-1c").strip()

@@ -223,6 +223,7 @@ uv run main.py --workspace "D:\Support_Workspace"
 | `Strg + F` | Fallliste- & Kundensuche fokussieren |
 | `Strg + M` | Textbaustein-Picker (Snippets) öffnen |
 | `Strg + W` | BookStack Offline-Wiki Suche öffnen |
+| `Strg + Enter` | Notiz hinzufügen (im Notizfeld der Zeitleiste) |
 | `Strg + V` | Screenshot aus Zwischenablage im Fall speichern |
 | `Strg + 1` | Cockpit-Ansicht (Hauptlayout) |
 | `Strg + 2` | 6-Spalten Kanban-Board |

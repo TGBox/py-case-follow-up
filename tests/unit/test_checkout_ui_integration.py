@@ -10,6 +10,7 @@ import customtkinter as ctk
 import pytest
 
 
+from constants import COLOR_DANGER
 from models.profile import UserProfile
 from ui.widgets.checkout_panel import CheckoutFloatingWindow, CheckoutPanelWidget
 
@@ -798,3 +799,55 @@ def test_big_countdown_takes_the_place_of_the_departure_list_while_a_trip_is_sel
             assert packed(panel.transit_scroll) and not packed(panel.transit_countdown_frame)
         finally:
             panel.destroy()
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [("", (2027, 1, 4)), ("4.1.", (2027, 1, 4)), ("30.12", (2026, 12, 30)), ("28.12.26", (2026, 12, 28)), ("28.12.2026", (2026, 12, 28))],
+)
+def test_parse_break_date_accepts_common_formats(text, expected):
+    from datetime import date
+
+    assert CheckoutPanelWidget._parse_break_date(text, date(2027, 1, 4)) == date(*expected)
+
+
+@pytest.mark.parametrize("text", ["gestern", "31.02.2026", "28", "28.13."])
+def test_parse_break_date_rejects_invalid(text):
+    from datetime import date
+
+    with pytest.raises(ValueError):
+        CheckoutPanelWidget._parse_break_date(text, date(2027, 1, 4))
+
+
+@pytest.mark.parametrize("floating", [False, True])
+def test_break_form_adds_a_task_and_keeps_invalid_input(root, floating):
+    profile = UserProfile()
+    with (
+        patch.object(CheckoutPanelWidget, "refresh_transit_data"),
+        patch.object(CheckoutPanelWidget, "refresh_weather_data"),
+        patch.object(CheckoutPanelWidget, "_schedule_next_transit_refresh"),
+    ):
+        panel = _build_panel(root, profile, floating=floating)
+    persisted = []
+    panel.on_persist_callback = lambda: persisted.append(True)
+    try:
+        # End before start: nothing is added and the input stays
+        panel.break_date_entry.insert(0, "28.12.2025")
+        panel.break_from_entry.insert(0, "1230")
+        panel.break_to_entry.insert(0, "12")
+        panel._on_add_break()
+        assert profile.checkout_settings.dated_tasks == []
+        assert panel.break_from_entry.get() == "1230"
+        assert panel.break_to_entry.cget("border_color") == COLOR_DANGER
+
+        panel.break_to_entry.delete(0, "end")
+        panel.break_to_entry.insert(0, "13:00")
+        panel._on_add_break()
+        (task,) = profile.checkout_settings.dated_tasks
+        assert "28.12.2025" in task["text"] and "12:30–13:00" in task["text"]
+        assert task["carry_over"] is True
+        assert persisted
+        assert [e.get() for e in (panel.break_date_entry, panel.break_from_entry, panel.break_to_entry)] == ["", "", ""]
+        assert panel.break_to_entry.cget("border_color") != COLOR_DANGER
+    finally:
+        panel.destroy()

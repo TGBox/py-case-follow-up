@@ -437,6 +437,27 @@ def root(request: Any):
 
 
 @pytest.fixture
+def mapped_root():
+    """A root of its own that Tk really maps, for tests that depend on scroll callbacks.
+
+    Since Tk 9.0.5 (Windows Python 3.14.11) a canvas calls its yscrollcommand only
+    while it is mapped, and nothing below the hidden shared root ever is. The window
+    is fully transparent, so it still does not show up on screen. It is not the
+    shared root because a root that was mapped once ignores geometry() after being
+    hidden again, which would change the window size for later tests.
+    """
+    app = ctk.CTk()
+    app.attributes("-alpha", 0.0)
+    app.update()  # CTk's first update() goes through the patched deiconify() and hides the window again
+    app.tk.call("wm", "deiconify", str(app))  # app.deiconify() is patched to keep windows hidden
+    app.update()
+    assert app.winfo_ismapped()
+    yield app
+    _cancel_test_afters(app)
+    app.destroy()
+
+
+@pytest.fixture
 def config(tmp_path: Path):
     from config import AppConfig
     return AppConfig(workspace_dir=tmp_path, username="test_agent")

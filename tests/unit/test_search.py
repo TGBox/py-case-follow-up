@@ -537,23 +537,22 @@ def _bulk_cases(count: int) -> list[Case]:
 def case_list(root):
     from ui.widgets.case_list_widget import CaseListWidget
 
-    root.geometry("400x700")
-
-    def make(count):
-        widget = CaseListWidget(root, on_case_selected=lambda c: None, on_search_changed=lambda q: None)
+    def make(count, master=root):
+        master.geometry("400x700")
+        widget = CaseListWidget(master, on_case_selected=lambda c: None, on_search_changed=lambda q: None)
         widget.pack(fill="both", expand=True)
         widget.cases = _bulk_cases(count)
         widget.render_list()
-        root.update()
+        master.update()
         return widget
     return make
 
 
-def test_render_list_builds_only_a_batch_and_scrolling_loads_the_rest(root, case_list):
+def test_render_list_builds_only_a_batch_and_scrolling_loads_the_rest(mapped_root, case_list):
     """Building every card per keystroke is what made the search feel sluggish."""
     from ui.widgets.case_list_widget import CaseListWidget
 
-    widget = case_list(40)
+    widget = case_list(40, mapped_root)
     assert 0 < widget._rendered_count <= CaseListWidget.RENDER_BATCH_SIZE * 3
     assert widget._rendered_count < 40
     assert len(widget._card_widgets) == widget._rendered_count
@@ -562,7 +561,7 @@ def test_render_list_builds_only_a_batch_and_scrolling_loads_the_rest(root, case
     canvas = widget._scroll_canvas()
     for _ in range(40):
         canvas.yview_moveto(1.0)
-        root.update()
+        mapped_root.update()
         if widget._rendered_count >= 40:
             break
     assert set(widget._card_widgets) == {c.case_id for c in widget.cases}
